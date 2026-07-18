@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+Thumbs.db
+.DS_Store
+Desktop.ini
+
+# Runtime user data
+pet_memory_db/
+
+# PyInstaller
+dist/
+build/
+*.spec
+
+# Stale test databases
+test_crash_db/
+test_manual_emb/
+
+# Claude Code
+.claude/

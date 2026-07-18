@@ -1,0 +1,60 @@
+/* 基本布局（400×400） */
+html,body{height:100%;margin:0;background:#f0f4f8;display:flex;align-items:center;justify-content:center;font-family:Arial, sans-serif}
+#stage{position:relative;width:400px;height:400px;user-select:none;cursor:default;}
+#stage img#pet{width:100%;height:100%;display:block;pointer-events:none;}
+
+/* eye container（已为 400x400 精确） */
+.eye{
+  position:absolute;
+  width:90px; height:70px; /* 已针对新素材微调 */
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  will-change:transform;
+  overflow:visible;
+}
+
+/* pupil（黑点） */
+.pupil{
+  position:absolute;
+  left:50%; top:50%;
+  width:15px; height:15px;
+  transform: translate(-50%,-50%) translate(0px,0px);
+  background:#0b0b0b;
+  border-radius:50%;
+  box-shadow: inset -2px -2px 0 rgba(255,255,255,0.06);
+  will-change: transform;
+  transition: width 140ms ease, height 140ms ease;
+}
+
+/* eyelid 图片覆盖层（默认透明） */
+.lid-img{
+  position:absolute;
+  left:0; top:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  transform-origin:center top;
+  opacity:0;
+  pointer-events:none;
+  will-change:opacity, transform;
+}
+
+/* 眨眼动画（图片版本） */
+.lid-img.blinking {
+  animation: lidImgBlink 320ms cubic-bezier(.2,.9,.3,1) forwards;
+}
+@keyframes lidImgBlink {
+  0%   { opacity: 0; transform: scaleY(0.98); }
+  40%  { opacity: 1; transform: scaleY(1); }
+  60%  { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(0.98); }
+}
+
+/* 瞳孔收缩 */
+.pupil.shrink { width:9px; height:9px; }
+
+/* 响应式（若缩小容器） */
+@media (max-width:420px){
+  #stage{width:320px;height:320px;}
+  .eye{width:70px;height:52px;}
+  .pupil{width:11px;height:11px;}
+}

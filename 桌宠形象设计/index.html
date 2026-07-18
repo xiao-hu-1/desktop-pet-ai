@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pet Eyes — 400×400 瞳孔跟随 + 眨眼</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="stage" title="点击让它眨眼">
+    <img id="pet" src="body.png" alt="pet">
+    <div class="eye" id="eye-left" data-relx="0.383" data-rely="0.495">
+      <div class="pupil"></div>
+      <img class="lid-img" src="lid-left.png" alt="lid left">
+    </div>
+    <div class="eye" id="eye-right" data-relx="0.557" data-rely="0.488">
+      <div class="pupil"></div>
+      <img class="lid-img" src="lid-right.png" alt="lid right">
+    </div>
+  </div>
+  <div id="debug" style="position:fixed;bottom:4px;right:4px;background:rgba(0,0,0,.7);color:#0f0;font:10px monospace;padding:2px 6px;border-radius:3px;z-index:99999;opacity:1;transition:opacity .5s 2s;">⚫ 加载中...</div>
+  <script src="script.js"></script>
+</body>
+</html>
